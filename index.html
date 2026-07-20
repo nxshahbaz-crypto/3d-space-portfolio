@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Cosmic Dev Studio | Interactive 3D Portfolio</title>
+  <meta name="description" content="Explore a state-of-the-art interactive 3D portfolio featuring immersive cosmic graphics, WebGL stardust particles, and premium glassmorphic UI design.">
+  <meta name="keywords" content="3D Portfolio, Three.js, WebGL, Creative Developer, Front-end Engineer, Glassmorphism, Space Theme">
+  <meta name="author" content="Cosmic Dev">
+  
+  <!-- Favicon (Fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 3D Canvas Background -->
+  <div id="canvas-container">
+    <canvas id="canvas3d"></canvas>
+  </div>
+  
+  <!-- Space Ambient Overlay Gradient -->
+  <div class="space-overlay"></div>
+
+  <!-- Header / HUD Navigation -->
+  <header>
+    <a href="#" class="logo">
+      <i class="fa-solid fa-atom fa-spin" style="--fa-animation-duration: 10s; color: var(--accent-cyan);"></i>
+      COSMIC<span>DEV</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#hero" class="active" id="nav-hero">Home</a></li>
+        <li><a href="#about" id="nav-about">About</a></li>
+        <li><a href="#skills" id="nav-skills">Skills</a></li>
+        <li><a href="#projects" id="nav-projects">Projects</a></li>
+        <li><a href="#contact" id="nav-contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main HUD Layout Overlay -->
+  <main>
+    
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="hero-content">
+        <span class="hero-subtitle">SYSTEM INITIALIZED</span>
+        <h1 class="hero-title">
+          CREATING DIGITAL<span>UNIVERSES</span>
+        </h1>
+        <p class="hero-desc">
+          I am a Creative 3D Developer specializing in turning complex concepts into immersive, interactive, and visually stunning digital realities using cutting-edge WebGL & Three.js.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            Explore Work <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            Initiate Contact
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Visual will be rendered in Three.js Canvas background behind -->
+      </div>
+      
+      <a href="#about" class="scroll-indicator">
+        <span>Scroll to Orbit</span>
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-tag">01 // IDENTITY</span>
+        <h2 class="section-title">COSMIC <span>LOGBOOK</span></h2>
+      </div>
+      
+      <div class="about-details glass-panel about-panel">
+        <div class="about-terminal-header">
+          <div class="about-dot red"></div>
+          <div class="about-dot yellow"></div>
+          <div class="about-dot green"></div>
+        </div>
+        <div class="about-terminal-code">
+          <p><span class="cmd">system_load</span> --profile "Creative 3D Engineer"</p>
+          <br>
+          <p>> Profile loaded successfully. Welcome, Operator.</p>
+          <p>> Based at the intersection of Art, Mathematics, and Technology.</p>
+          <p>> Specialization in building custom WebGL shaders, interactive 3D particle physics, and real-time graphics optimizations.</p>
+          <br>
+          <p>> <span class="cmd">cat</span> mission_brief.txt</p>
+          <p class="string">"To break the boundaries of the flat screen. To construct virtual spaces where users don't just scroll, but navigate, touch, and feel the visual feedback."</p>
+        </div>
+      </div>
+      
+      <div class="about-grid">
+        <div class="about-card glass-panel glow-border-cyan">
+          <h3>3+</h3>
+          <p>Years Space Exploration</p>
+        </div>
+        <div class="about-card glass-panel glow-border-purple">
+          <h3>20+</h3>
+          <p>Systems Deployed</p>
+        </div>
+        <div class="about-card glass-panel glow-border-purple">
+          <h3>99%</h3>
+          <p>Uptime Efficiency</p>
+        </div>
+        <div class="about-card glass-panel glow-border-cyan">
+          <h3>100k+</h3>
+          <p>Grid Coordinates Traversed</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag">02 // ARSENAL</span>
+        <h2 class="section-title">TECH <span>CONSTELLATION</span></h2>
+      </div>
+      
+      <div class="skills-container">
+        <!-- CSS fallback for visualization, main 3D interactive layout rendered by main.js in canvas -->
+        <div class="skills-wheel-hint glass-panel">
+          <div class="skills-inner-content">
+            <i class="fa-solid fa-compass-drafting"></i>
+            <h4>Interactive 3D</h4>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 5px;">Hover nodes to analyze</p>
+          </div>
+          <div class="skills-orbit-node node-1" title="Three.js / WebGL"><i class="fa-solid fa-cube"></i></div>
+          <div class="skills-orbit-node node-2" title="JavaScript (ES6+)"><i class="fa-brands fa-js"></i></div>
+          <div class="skills-orbit-node node-3" title="GSAP / Shaders"><i class="fa-solid fa-bolt"></i></div>
+          <div class="skills-orbit-node node-4" title="HTML5 / CSS3"><i class="fa-brands fa-html5"></i></div>
+        </div>
+        
+        <div class="skills-list">
+          <div class="skill-category">
+            <div class="skill-info">
+              <span class="skill-name">Three.js / WebGL / Custom Shaders</span>
+              <span class="skill-percentage">90%</span>
+            </div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+          
+          <div class="skill-category">
+            <div class="skill-info">
+              <span class="skill-name">JavaScript / TypeScript</span>
+              <span class="skill-percentage">85%</span>
+            </div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" style="width: 85%;"></div>
+            </div>
+          </div>
+          
+          <div class="skill-category">
+            <div class="skill-info">
+              <span class="skill-name">GSAP Animations & Physics Engines</span>
+              <span class="skill-percentage">80%</span>
+            </div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" style="width: 80%;"></div>
+            </div>
+          </div>
+          
+          <div class="skill-category">
+            <div class="skill-info">
+              <span class="skill-name">Creative Direction & Design System Architecture</span>
+              <span class="skill-percentage">75%</span>
+            </div>
+            <div class="skill-progress-bar">
+              <div class="skill-progress-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">03 // SECTOR</span>
+        <h2 class="section-title">COMPLETED <span>MISSIONS</span></h2>
+      </div>
+      
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card glass-panel tilt-element" id="proj-1">
+          <div class="project-img-wrapper">
+            <img src="project_nebula.jpg" alt="Project Nebula Dashboard" class="project-img">
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tech">
+                <span class="tech-tag">WebGL</span>
+                <span class="tech-tag">Three.js</span>
+                <span class="tech-tag">GSAP</span>
+              </div>
+              <h3 class="project-title">Project Nebula</h3>
+              <p class="project-desc">A real-time stardust dashboard simulating stellar cloud structures based on mouse navigation. Generates responsive visual analytics.</p>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" aria-label="Github Link"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="project-link" aria-label="Demo Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="project-card glass-panel tilt-element" id="proj-2">
+          <div class="project-img-wrapper">
+            <img src="project_cyber.jpg" alt="Cyberpunk Terminal Panel" class="project-img">
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tech">
+                <span class="tech-tag">Vanilla JS</span>
+                <span class="tech-tag">Custom CSS</span>
+                <span class="tech-tag">Audio Synthesis</span>
+              </div>
+              <h3 class="project-title">Cyber Grid Control</h3>
+              <p class="project-desc">A cyberpunk-themed grid dashboard control system featuring interactive nodes, circuit sound effects, and diagnostic metrics.</p>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" aria-label="Github Link"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="project-link" aria-label="Demo Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="project-card glass-panel tilt-element" id="proj-3">
+          <div class="project-img-wrapper">
+            <img src="project_quantum.jpg" alt="Quantum Lattice Hologram" class="project-img">
+            <div class="project-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div>
+              <div class="project-tech">
+                <span class="tech-tag">Three.js</span>
+                <span class="tech-tag">GLSL Shaders</span>
+                <span class="tech-tag">Post-Processing</span>
+              </div>
+              <h3 class="project-title">Quantum Lattice</h3>
+              <p class="project-desc">Interactive 3D lattice hologram simulation using custom vertex shaders. Allows users to bend atoms and explore physical bounds.</p>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link" aria-label="Github Link"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="project-link" aria-label="Demo Link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-tag">04 // FREQUENCY</span>
+        <h2 class="section-title">COMMUNICATION <span>BEACON</span></h2>
+      </div>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-solid fa-satellite-dish"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Frequencies</h4>
+            <p>hello@cosmicdev.studio</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Grid Coordinates</h4>
+            <p>Sector-404, Earth Orbit</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+          <div class="contact-text">
+            <h4>Encryption Key</h4>
+            <p>RSA-4096 // ACTIVE</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-panel glass-panel glow-border-cyan">
+        <form id="beacon-form" onsubmit="event.preventDefault(); alert('Transmission Sent! Signal active.');">
+          <div class="form-group">
+            <input type="text" id="sender-name" class="form-input" placeholder=" " required autocomplete="off">
+            <label for="sender-name" class="form-label">IDENTITY / NAME</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="sender-email" class="form-input" placeholder=" " required autocomplete="off">
+            <label for="sender-email" class="form-label">FREQUENCY / EMAIL</label>
+          </div>
+          <div class="form-group">
+            <textarea id="sender-msg" class="form-input" placeholder=" " required autocomplete="off"></textarea>
+            <label for="sender-msg" class="form-label">TRANSMISSION CONTENT</label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Send Transmission <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer HUD metadata -->
+    <footer>
+      <div>&copy; 2026 Cosmic Dev Studio. All Rights Reserved.</div>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+      <div>LOC: 0.0.0.0 // SYS: STABLE</div>
+    </footer>
+  </main>
+
+  <!-- Interactive HUD Widgets -->
+  <div class="hud-widgets">
+    <!-- Ambient Audio Toggle -->
+    <button class="hud-btn" id="audio-toggle" title="Toggle Ambient Drive" aria-label="Toggle Audio">
+      <i class="fa-solid fa-volume-xmark"></i>
+    </button>
+    <!-- Focus Toggle (dim UI overlays to see 3D workspace) -->
+    <button class="hud-btn" id="focus-toggle" title="Toggle UI HUD focus" aria-label="Toggle Focus">
+      <i class="fa-solid fa-eye"></i>
+    </button>
+  </div>
+
+  <!-- CDN scripts -->
+  <!-- Three.js Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- OrbitControls (optional fallback but useful) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- GSAP Animation Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  
+  <!-- Core Logic Script -->
+  <script src="main.js"></script>
+</body>
+</html>
